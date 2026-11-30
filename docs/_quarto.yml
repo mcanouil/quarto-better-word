@@ -19,22 +19,10 @@ project:
 website:
   title: "Better Word"
   description: "A Quarto Word format with a real title block: authors, affiliations, correspondence, and a table of contents, through a custom OpenXML template."
-  # No trailing slash: the social image path below starts with one, and Quarto
-  # concatenates the two without normalising, so a trailing slash here gives
-  # `<site-url>//assets/social/og-image.png`.
-  # quarto-dev/quarto-cli#15053 normalises this join. Drop this note once the
-  # minimum Quarto version is the first release after 1.11.6.
   site-url: &site-url https://m.canouil.dev/quarto-better-word
   repo-url: https://github.com/mcanouil/quarto-better-word
-  # The leading slash marks a project-relative path, which Quarto turns into
-  # `<site-url>/assets/social/og-image.png` and measures to fill the image
-  # width and height tags. Without it the path is read against the page being
-  # rendered, so a page in a subdirectory asks for a card that is not there.
-  # quarto-dev/quarto-cli#15053 resolves site-level images against the
-  # project. Drop the leading slash and this note once the minimum Quarto
-  # version is the first release after 1.11.6.
   open-graph:
-    image: &og-image /assets/social/og-image.png
+    image: &og-image assets/social/og-image.png
     image-alt: &og-alt "Social card for quarto-better-word: the name over the line 'Write Word documents with authors, numbered affiliations and a logo.', with the type format and docx under a thin line."
   twitter-card:
     image: *og-image
@@ -86,26 +74,34 @@ website:
     right: |
       Licence: [MIT](https://github.com/mcanouil/quarto-better-word?tab=MIT-1-ov-file#readme).
 
-brand: _extensions/mcanouil/pastel/brand.yml
+# Sets `extensions.atelier.version`, the version atelier shows beside the site
+# title. _scripts/pre-render.sh writes the file from the extension manifest or
+# from CITATION.cff, and _scripts/post-render.sh removes it. Quarto re-reads the
+# configuration after pre-render, and a missing file is skipped, so a render
+# with no version source still works.
+metadata-files:
+  - _atelier-version.yml
+  # Icons and the manifest, which only an extension site has.
+  - _icons.yml
+
+# The preset and any colours live in _brand.yml, which the scaffold writes
+# beside this file.
+brand: _brand.yml
 
 format:
   # Configure the extension format by name. Declaring `html` would replace
   # `atelier-html` rather than configure it, silently dropping the theme, the
   # bundled scripts, and the social-metadata filter.
   atelier-html:
+    # assets/theme.scss stays last, so a repository can still override an accent.
+    # The terminal preset is dark in both bundles, so both lists are needed.
     theme:
       light:
         - brand
-        - _extensions/mcanouil/pastel/pastel.scss
         - assets/theme.scss
       dark:
         - brand
-        - _extensions/mcanouil/pastel/pastel.scss
         - assets/theme.scss
-
-filters:
-  - code-window
-  - gitlink
 
 extensions:
   # Quarto keeps the `website` block out of the metadata it hands to Lua

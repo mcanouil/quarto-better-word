@@ -215,7 +215,8 @@ printf '[pre-render] CHANGELOG.md -> changelog.qmd\n'
 # `--retry` covers that rate limiting: curl counts HTTP 429 as a transient
 # error, alongside 408 and the 5xx family, and honours any Retry-After.
 CARD_URL="https://opengraph.githubassets.com/1/${REPO_SLUG}"
-CARD_PATH="${DOCS_DIR}/assets/social/og-image.png"
+CARD_REL="assets/social/og-image.png"
+CARD_PATH="${DOCS_DIR}/${CARD_REL}"
 
 # GitHub answers 200 with a generic Octocat placeholder, rather than 404, when
 # the repository is private or does not exist. That placeholder must never be

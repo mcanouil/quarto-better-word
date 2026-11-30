@@ -35,7 +35,7 @@ website:
   # version is the first release after 1.11.6.
   open-graph:
     image: &og-image /assets/social/og-image.png
-    image-alt: &og-alt "GitHub's repository card for mcanouil/quarto-better-word: the repository name and its one-line description beside the owner's avatar, over the contributor, issue, star, and fork counts."
+    image-alt: &og-alt "Social card for quarto-better-word: the name over the line 'Write Word documents with authors, numbered affiliations and a logo.', with the type format and docx under a thin line."
   twitter-card:
     image: *og-image
     image-alt: *og-alt

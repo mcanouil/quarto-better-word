@@ -215,7 +215,8 @@ printf '[pre-render] CHANGELOG.md -> changelog.qmd\n'
 # `--retry` covers that rate limiting: curl counts HTTP 429 as a transient
 # error, alongside 408 and the 5xx family, and honours any Retry-After.
 CARD_URL="https://opengraph.githubassets.com/1/${REPO_SLUG}"
-CARD_PATH="${DOCS_DIR}/assets/social/og-image.png"
+CARD_REL="assets/social/og-image.png"
+CARD_PATH="${DOCS_DIR}/${CARD_REL}"
 
 # GitHub answers 200 with a generic Octocat placeholder, rather than 404, when
 # the repository is private or does not exist. That placeholder must never be
@@ -232,6 +233,20 @@ PLACEHOLDER_HEIGHT="00000276" # 630, against 00000258 for the 600 of a real card
 
 card_height() {
 	od -An -tx1 -j20 -N4 "$1" 2>/dev/null | tr -d ' \n'
+}
+
+# A card that exists and that Git does not ignore is a committed one, put there
+# by the scaffold from a collection of cards, and is never fetched over or
+# replaced. A fetched cache is ignored by Git, which is what tells the two
+# apart. `check-ignore -q` exits 1 for a path that is not ignored and 0 for one
+# that is. Any other status means there is no work tree to ask, as in a source
+# archive; a card that exists is then kept, so it is never fetched over.
+# The same rule as resolve_social_card in the scaffold's scaffold-docs.sh.
+card_is_committed() {
+	[[ -f "${CARD_PATH}" ]] || return 1
+	local status=0
+	git -C "${DOCS_DIR}" check-ignore -q "${CARD_REL}" 2>/dev/null || status=$?
+	[[ "${status}" -ne 0 ]]
 }
 
 # Shared triage for a render with no real card to show. Anything already cached
@@ -258,7 +273,9 @@ card_unavailable() {
 }
 
 mkdir -p "$(dirname "${CARD_PATH}")"
-if [[ -n "$(find "${CARD_PATH}" -mtime -1 2>/dev/null)" ]]; then
+if card_is_committed; then
+	printf '[pre-render] Using the committed social card %s; not fetching\n' "${CARD_REL}"
+elif [[ -n "$(find "${CARD_PATH}" -mtime -1 2>/dev/null)" ]]; then
 	printf '[pre-render] Social card cached under a day ago; not refetching\n'
 elif ! curl -fsSL --max-time 20 --retry 3 --retry-delay 2 \
 	"${CARD_URL}" -o "${CARD_PATH}.tmp"; then

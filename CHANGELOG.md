@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- feat: Report a page geometry option of the wrong type while the document is built.
+- feat: Report a format option of the wrong type or out of range while the document is built.
 
 ## 0.1.1 (2026-09-23)
 

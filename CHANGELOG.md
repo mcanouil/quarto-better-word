@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.0 (2026-12-01)
+
 - feat: Report a format option of the wrong type or out of range while the document is built.
 
 ## 0.1.1 (2026-09-23)

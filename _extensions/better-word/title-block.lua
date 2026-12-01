@@ -15,6 +15,19 @@
 --- clickable identifiers without producing invalid XML.
 --- Concern: title-block metadata only. Page geometry lives in landscape-page-size.lua.
 
+--- Extension and format names, as `_schema.yml` declares them.
+local EXTENSION_NAME = 'better-word'
+local FORMAT_NAME = 'better-word-docx'
+
+--- Load modules.
+local schema = require(quarto.utils.resolve_path('_vendor/quarto-wizard/schema.lua'):gsub('%.lua$', ''))
+local check = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/schema-check.lua'):gsub('%.lua$', ''))
+
+--- The schema check, built once. The page geometry options are consumed as
+--- template variables and by landscape-page-size.lua, so this pass is the one
+--- place that reports a wrongly typed value while the document is built.
+local checker = check.new(schema, EXTENSION_NAME)
+
 --- Wrap raw OpenXML as inline metadata the template can emit verbatim.
 --- Any ordinary metadata referenced with `$var$` is rendered by the docx writer
 --- as its own `<w:r><w:t>` run; nesting that in a `<w:t>` or an attribute value
@@ -129,6 +142,8 @@ end
 --- @return table meta Metadata with `docx-by-author`, `docx-by-affiliation`, and
 --- `docx-doi` set as needed.
 local function build_title_block(meta)
+  checker:options(meta)
+  checker:format(FORMAT_NAME)
   build_author_model(meta)
   meta['docx-doi'] = identifier_link(meta['doi'], 'https://doi.org/')
   return meta

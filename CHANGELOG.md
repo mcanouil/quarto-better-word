@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat: Report a page geometry option of the wrong type while the document is built.
+
 ## 0.1.1 (2026-09-23)
 
 ### Documentation

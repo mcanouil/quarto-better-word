@@ -1,0 +1,65 @@
+---
+title: "A Better Word document"
+subtitle: "Authors, affiliations and a logo in the title block"
+title-logo: "![](logo.svg){height=2cm}"
+author:
+  - name:
+      given: Ada
+      family: Lovelace
+    orcid: 0000-0000-0000-0000
+    email: ada@example.org
+    corresponding: true
+    affiliations:
+      - ref: inst
+  - name:
+      given: Charles
+      family: Babbage
+    affiliations:
+      - ref: inst
+      - ref: lab
+  - name: Mary Somerville
+    affiliations:
+      - ref: lab
+affiliations:
+  - id: inst
+    name: Example Institute
+    city: London
+    country: United Kingdom
+  - id: lab
+    name: Another Institute
+    city: Cambridge
+    country: United Kingdom
+abstract: |
+  A short abstract, rendered in the title block along with the authors,
+  their affiliations, and the correspondence line.
+format:
+  better-word-docx:
+    toc: false
+    docx-title-page-break: true
+---
+
+## A section
+
+The title block above carries the authors on one line with superscript affiliation numbers, a numbered affiliations list, and a correspondence line.
+
+## Another section
+
+The title block fills the first page, and a page break sets the body apart from it.
+
+| Option | Effect |
+| --- | --- |
+| `docx-title-page-break: true` | Puts the front matter on its own page. |
+
+: The option this document sets. {tbl-colwidths="[35,65]"}
+
+## A landscape section
+
+The section below turns the page, and the portrait pages around it keep the page geometry.
+
+::: {.landscape}
+
+| Column 1 | Column 2 | Column 3 | Column 4 | Column 5 | Column 6 |
+| --- | --- | --- | --- | --- | --- |
+| A | B | C | D | E | F |
+
+:::

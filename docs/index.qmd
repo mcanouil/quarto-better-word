@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -78,6 +79,22 @@ To add it to a document you already have:
 :::
 
 :::
+
+:::
+
+## See it in each format
+
+The same manuscript, rendered with `better-word-docx`.
+The first page holds the title block, the authors with their affiliations, and the correspondence line.
+The body starts on the next page, and a landscape section turns the page.
+
+::: {layout-ncol=3}
+
+![Title block](assets/gallery/better-word-docx-1.png){group="docx" fig-alt="Page 1 of the Word document: the logo, the title and subtitle, three authors with superscript affiliation numbers, the numbered affiliations list and the correspondence line." width="910" height="1287" loading="lazy"}
+
+![Body page](assets/gallery/better-word-docx-2.png){group="docx" fig-alt="Page 2 of the Word document: two section headings, a short paragraph each, and a table that names the page break option." width="910" height="1287" loading="lazy"}
+
+![Landscape page](assets/gallery/better-word-docx-3.png){group="docx" fig-alt="Page 3 of the Word document, turned to landscape, with a six-column table." width="1287" height="910" loading="lazy"}
 
 :::
 

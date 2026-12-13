@@ -1,0 +1,24 @@
+version: 1
+root: ..
+build: _samples
+output: assets/gallery
+base-path: "/quarto-better-word"
+inputs:
+  - _samples
+  - ../_extensions/better-word
+  - _scripts/capture.sh
+  - _scripts/render-samples.sh
+  - _scripts/sync-extension.sh
+shots:
+  - name: better-word-docx-1
+    source: _output/better-word.docx
+    kind: docx
+    target: "1"
+  - name: better-word-docx-2
+    source: _output/better-word.docx
+    kind: docx
+    target: "2"
+  - name: better-word-docx-3
+    source: _output/better-word.docx
+    kind: docx
+    target: "3"

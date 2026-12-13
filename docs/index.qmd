@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -78,6 +79,22 @@ To add it to a document you already have:
 :::
 
 :::
+
+:::
+
+## See it in Word
+
+The same manuscript, rendered with `better-word-docx`.
+The first page holds the title block, the authors with their affiliations, and the correspondence line.
+The body starts on the next page, and a landscape section turns the page.
+
+::: {layout-ncol=3}
+
+![Title block](assets/gallery/better-word-docx-1.png){group="docx" fig-alt="Page 1 of the Word document: the Quarto logo above the title and subtitle, three authors on one line with superscript affiliation numbers, two numbered affiliations, the correspondence line with an email and ORCID, the publication date, and a boxed abstract. The rest of the page is empty." width="910" height="1287" loading="lazy"}
+
+![Body page](assets/gallery/better-word-docx-2.png){group="docx" fig-alt="Page 2 of the Word document: the body starts at the top with three section headings and short paragraphs, and a two-column table that names the docx-title-page-break option." width="910" height="1287" loading="lazy"}
+
+![Landscape page](assets/gallery/better-word-docx-3.png){group="docx" fig-alt="Page 3 of the Word document, turned to landscape: an eight-column table of four study cohorts, with site, country, number of people, share of women, mean age, recruitment years, follow-up and primary outcome, across the full width of the page." width="1287" height="910" loading="lazy"}
 
 :::
 

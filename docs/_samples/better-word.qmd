@@ -58,8 +58,13 @@ The section below turns the page, and the portrait pages around it keep the page
 
 ::: {.landscape}
 
-| Column 1 | Column 2 | Column 3 | Column 4 | Column 5 | Column 6 |
-| --- | --- | --- | --- | --- | --- |
-| A | B | C | D | E | F |
+| Study site | Country | N | Women (%) | Mean age | Recruited | Follow-up | Primary outcome |
+| --- | --- | ---: | ---: | ---: | --- | ---: | --- |
+| Example Institute | United Kingdom | 1,248 | 52.1 | 47.3 | 2015 to 2018 | 6.5 | Fasting glucose |
+| Another Institute | United Kingdom | 963 | 49.8 | 51.0 | 2016 to 2019 | 5.8 | Fasting glucose |
+| Third Institute | France | 1,102 | 50.6 | 45.9 | 2014 to 2017 | 7.1 | HbA1c |
+| Fourth Institute | Germany | 877 | 48.3 | 53.2 | 2017 to 2020 | 4.9 | HbA1c |
+
+: Cohorts by study site, with age and follow-up in years: a table too wide for a portrait page. {tbl-colwidths="[18,15,7,10,10,14,10,16]"}
 
 :::

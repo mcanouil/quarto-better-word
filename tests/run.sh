@@ -21,15 +21,15 @@ failures=0
 check() {
   local option=$1 const=$2 expected=$3 file=$4 actual=$5
   if [ "${actual}" != "${expected}" ]; then
-    echo "FAIL ${option}: ${file} has '${actual}', expected '${expected}'" >&2
+    echo "FAIL ${file}: ${option} (${const}) is '${actual}', _extension.yml says '${expected}'" >&2
     failures=$((failures + 1))
   fi
 }
 
 for dimension in width height; do
   option="docx-page-${dimension}"
-  const="DEFAULT_PAGE_${dimension^^}"
-  expected=$(awk -v key="${option}:" '$1 == key {print $2; exit}' "${ext}/_extension.yml")
+  const="DEFAULT_PAGE_$(echo "${dimension}" | tr '[:lower:]' '[:upper:]')"
+  expected=$(awk -v key="${option}:" '$1 == key {gsub(/["\047]/, "", $2); print $2; exit}' "${ext}/_extension.yml")
   if [ -z "${expected}" ]; then
     echo "FAIL ${option}: no default in _extensions/better-word/_extension.yml" >&2
     failures=$((failures + 1))

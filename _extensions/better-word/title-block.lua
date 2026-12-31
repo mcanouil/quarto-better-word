@@ -137,15 +137,17 @@ local function build_author_model(meta)
   end
 end
 
---- First pass: build the author/affiliation model and the clickable DOI.
+--- First pass: build the author/affiliation model and the clickable DOI, and
+--- copy the labels, which Quarto 2 does not pass on to the template.
 --- @param meta table Pandoc metadata.
---- @return table meta Metadata with `docx-by-author`, `docx-by-affiliation`, and
---- `docx-doi` set as needed.
+--- @return table meta Metadata with `docx-by-author`, `docx-by-affiliation`,
+--- `docx-doi` and `docx-labels` set as needed.
 local function build_title_block(meta)
   checker:options(meta)
   checker:format(FORMAT_NAME)
   build_author_model(meta)
   meta['docx-doi'] = identifier_link(meta['doi'], 'https://doi.org/')
+  meta['docx-labels'] = meta['labels']
   return meta
 end
 

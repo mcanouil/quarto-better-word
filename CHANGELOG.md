@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Report a wrong format option as a warning instead of an error, because the document is still built.
+
 ## 0.2.0 (2026-12-01)
 
 - feat: Report a format option of the wrong type or out of range while the document is built.

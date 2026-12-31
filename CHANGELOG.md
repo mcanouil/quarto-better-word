@@ -3,7 +3,7 @@
 ## Unreleased
 
 - fix: Report a wrong format option as a warning instead of an error, because the document is still built. (#22)
-- fix: The Word title block keeps its Published, Modified, Doi and Keywords labels on Quarto 2.
+- fix: The Word title block keeps its Published, Modified, Doi and Keywords labels on Quarto 2. (#23)
 
 ## 0.2.0 (2026-12-01)
 

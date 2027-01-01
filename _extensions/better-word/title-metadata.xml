@@ -14,7 +14,8 @@ $--
 $-- Author and affiliation metadata (name.literal, affiliation name/department/
 $-- ..., date-modified) render as inlines: they produce their own runs and must
 $-- never be wrapped in <w:t> or put in an attribute value. The $labels.*$
-$-- headings are inlines too (their own runs). The clickable DOI, ORCID, and
+$-- headings are inlines too (their own runs). Quarto 2 empties them after the
+$-- filters, so title-block.lua keeps a copy in docx-labels. The clickable DOI, ORCID, and
 $-- email (docx-doi, docx-by-author.orcid / .email) are field-code HYPERLINK
 $-- fields built as raw-OpenXML by landscape-page-size.lua, so they carry their
 $-- URL in a w:instr attribute and need no document.xml.rels entry. Only plain
@@ -71,7 +72,7 @@ $if(date)$
       <w:pPr>
         <w:pStyle w:val="$date-style-id$" />
       </w:pPr>
-      $labels.published$<w:r><w:t xml:space="preserve">: </w:t></w:r>$date$
+      $if(labels.published)$$labels.published$$else$$docx-labels.published$$endif$<w:r><w:t xml:space="preserve">: </w:t></w:r>$date$
     </w:p>
 $endif$
 $if(date-modified)$
@@ -79,7 +80,7 @@ $if(date-modified)$
       <w:pPr>
         <w:pStyle w:val="$date-style-id$" />
       </w:pPr>
-      $labels.modified$<w:r><w:t xml:space="preserve">: </w:t></w:r>$date-modified$
+      $if(labels.modified)$$labels.modified$$else$$docx-labels.modified$$endif$<w:r><w:t xml:space="preserve">: </w:t></w:r>$date-modified$
     </w:p>
 $endif$
 $if(doi)$
@@ -87,7 +88,7 @@ $if(doi)$
       <w:pPr>
         <w:pStyle w:val="$date-style-id$" />
       </w:pPr>
-      $labels.doi$<w:r><w:t xml:space="preserve">: </w:t></w:r>$docx-doi$
+      $if(labels.doi)$$labels.doi$$else$$docx-labels.doi$$endif$<w:r><w:t xml:space="preserve">: </w:t></w:r>$docx-doi$
     </w:p>
 $endif$
 $if(abstract)$
@@ -132,6 +133,6 @@ $endif$
 $endif$
 $if(keywords)$
     <w:p>
-      $labels.keywords$<w:r><w:t xml:space="preserve">: </w:t></w:r>$for(keywords)$$keywords$$sep$<w:r><w:t xml:space="preserve">, </w:t></w:r>$endfor$
+      $if(labels.keywords)$$labels.keywords$$else$$docx-labels.keywords$$endif$<w:r><w:t xml:space="preserve">: </w:t></w:r>$for(keywords)$$keywords$$sep$<w:r><w:t xml:space="preserve">, </w:t></w:r>$endfor$
     </w:p>
 $endif$
